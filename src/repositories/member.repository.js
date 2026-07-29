@@ -1,4 +1,4 @@
-const prisma = require('../prisma');
+const prisma = require("../prisma");
 
 // ==================================================================
 // TODO — S6.2 (10 pts) — One member with their loans
@@ -12,7 +12,16 @@ const prisma = require('../prisma');
 // Test with: GET /api/members/1  and  GET /api/members/999
 // ==================================================================
 async function getMemberWithLoans(id) {
-  throw new Error('Not implemented: getMemberWithLoans');
+  return prisma.member.findUnique({
+    where: { id },
+    include: {
+      loans: {
+        include: {
+          book: true,
+        },
+      },
+    },
+  });
 }
 
 module.exports = { getMemberWithLoans };
